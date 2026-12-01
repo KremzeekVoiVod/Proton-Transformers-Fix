@@ -1,0 +1,25 @@
+diff --git a/lsteamclient/steamclient_main.c b/lsteamclient/steamclient_main.c
+index 07c4120c..97c3345d 100644
+--- a/lsteamclient/steamclient_main.c
++++ b/lsteamclient/steamclient_main.c
+@@ -525,6 +525,20 @@ next_event:
+     last_callback_data = win_msg->m_pubParam;
+     STEAMCLIENT_CALL( steamclient_callback_message_receive, &receive_params );
+ 
++    /* Transformers: Rise of the Dark Spark workaround */
++    {
++        char appid[32];
++
++        if (win_msg->m_iCallback == 336 &&
++            GetEnvironmentVariableA("SteamAppId", appid, sizeof(appid)) == 6 &&
++            !strcmp(appid, "245760"))
++        {
++            WARN("Transformers workaround: skipping callback 336.\n");
++            Steam_FreeLastCallback(pipe);
++            goto next_event;
++        }
++    }
++
+     if (win_msg->m_iCallback == 0x14b) /* GameOverlayActivated_t::k_iCallback */
+     {
+         uint8_t activated = *(uint8_t *)win_msg->m_pubParam;
