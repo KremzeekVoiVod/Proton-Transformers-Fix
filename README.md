@@ -33,8 +33,8 @@ The patch filters callback 336 exclusively for App ID 245760.
 
 ## Known issues
 
-- The game may hang on the connecting screen when exiting. (will go back to main screen if given time 3 min for me)
-- Achievements have not yet been verified.
+- The game may hang on the connecting screen when exiting. (will go back to main screen if given time 30 seconds for me)
+- Achievements are working for me
 - Windows and Steam Deck versions have not been tested with this fix.
 
 ## Source code
